@@ -1,0 +1,13 @@
+subjects: [4, 5, 7]
+#4 (model-b): 0 proposed -> 0 kept
+#5 (model-b): 1 proposed -> 1 kept
+    -> #9 same_pattern 0.75
+#7: no new candidate (1 already linked), skipped
+re-eval #14->#13 contradicts 0.95: confirm -> contradicts 0.95
+re-eval #3->#4: unreadable [unknown_verdict], resting 14 d
+re-eval #8->#9 chain 0.95: confirm -> chain 0.9
+re-eval #1->#2 chain 0.9: correct -> same_root_cause 0.9
+re-eval #2->#10 same_pattern 0.85: confirm -> same_pattern 0.8
+re-eval #6->#9 chain 0.85: delete -> chain 0.0
+purge: 2 link(s)
+summary: proposed 1, kept 1, rejected 0 {}, routes 0 (rejected 0), re-evaluation {'confirm': 3, 'correct': 1, 'delete': 1, 'unreadable': 1}

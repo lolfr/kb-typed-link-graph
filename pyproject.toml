@@ -1,0 +1,18 @@
+[project]
+name = "kbgraph"
+version = "0.1.0"
+description = "Nightly typed-link graph over a knowledge base: a local model proposes, deterministic code validates."
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+kbgraph = "kbgraph.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

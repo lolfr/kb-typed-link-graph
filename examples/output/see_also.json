@@ -1,0 +1,30 @@
+{
+  "neighbours": {
+    "8": [
+      {
+        "id": 9,
+        "title": "Honest healthchecks: heartbeat written only after a successful cycle",
+        "kind": "chain",
+        "strength": 0.9
+      }
+    ],
+    "2": [
+      {
+        "id": 1,
+        "title": "Database container refuses to start: disk full",
+        "kind": "same_root_cause",
+        "strength": 0.9
+      }
+    ]
+  },
+  "route": {
+    "id": 1,
+    "title": "A config change that 'does nothing'",
+    "status": "validated",
+    "article_ids": [
+      1,
+      2,
+      10
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+digraph kb {
+  rankdir=LR; node [shape=box, fontsize=10];
+  a1 [label="#1 Database container refuses to start: disk full"];
+  a2 [label="#2 Docker log rotation only applies to containers created after the change"];
+  a3 [label="#3 MQTT client stuck in a reconnect loop flooding the logs"];
+  a4 [label="#4 Two services sharing one MQTT client id disconnect each other"];
+  a5 [label="#5 Nightly backup to an external disk with rsync and btrfs snapshots"];
+  a6 [label="#6 Backup job froze the container runtime on an SD-card host"];
+  a7 [label="#7 Random freezes on a single-board computer traced to undervoltage"];
+  a8 [label="#8 Healthcheck stayed green while the worker thread was dead"];
+  a9 [label="#9 Honest healthchecks: heartbeat written only after a successful cycle"];
+  a10 [label="#10 Gunicorn serves stale Jinja templates after editing files in the container"];
+  a11 [label="#11 Upstream DNS resolver outage: switch to a local recursive resolver"];
+  a12 [label="#12 DNS filter blocks a streaming app on the TV"];
+  a13 [label="#13 Set restart: always on every container"];
+  a14 [label="#14 restart: always resurrects containers you stopped on purpose"];
+  a14 -> a13 [label="contradicts 0.95", color=red, dir=both];
+  a1 -> a3 [label="same_root_cause 0.80"];
+  a2 -> a10 [label="same_pattern 0.80", style=dashed];
+  a3 -> a4 [label="same_root_cause 0.95"];
+  a5 -> a6 [label="chain 0.70"];
+  a6 -> a7 [label="chain 0.70"];
+  a8 -> a9 [label="chain 0.90"];
+  a11 -> a12 [label="same_pattern 0.65", style=dashed];
+  a5 -> a9 [label="same_pattern 0.75", style=dashed];
+  a1 -> a2 [label="same_root_cause 0.90"];
+}

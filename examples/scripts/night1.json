@@ -1,0 +1,62 @@
+{
+  "label": "model-a",
+  "_comment": "Hand-written answers replayed instead of a real model, so the example runs offline. Several proposals are deliberately invalid to show the validator at work.",
+  "default": {"links": []},
+  "answers": {
+    "links:14": {"links": [
+      {"dst_id": 13, "kind": "contradicts", "strength": 0.95, "rationale": "#13 recommends restart: always on every container, while #14 shows that this policy resurrects deliberately stopped containers and recommends unless-stopped."},
+      {"dst_id": 14, "kind": "same_pattern", "strength": 0.9, "rationale": "Self reference."},
+      {"dst_id": 1, "kind": "related", "strength": 0.7, "rationale": "Both are Docker issues."}
+    ]},
+    "links:1": {"links": [
+      {"dst_id": 2, "kind": "chain", "strength": 0.9, "rationale": "Freeing the disk in #1 is only durable once the log limits apply, and #2 shows they apply only to recreated containers."},
+      {"dst_id": 3, "kind": "same_root_cause", "strength": 0.8, "rationale": "The reconnect loop of #3 is exactly the kind of unbounded log producer that filled the disk in #1."},
+      {"dst_id": 9, "kind": "chain", "strength": 0.7, "rationale": "A heartbeat would have detected the outage earlier."},
+      {"dst_id": "2", "kind": "same_pattern", "strength": 0.6, "rationale": "Both involve log configuration."}
+    ]},
+    "links:2": {"links": [
+      {"dst_id": 10, "kind": "same_pattern", "strength": 0.85, "rationale": "In both cases configuration is read once (at container creation, at first template load), so editing the file has no effect until the container or the workers are recreated."}
+    ]},
+    "links:3": {"links": [
+      {"dst_id": 4, "kind": "same_root_cause", "strength": 0.95, "rationale": "Both are two live MQTT connections sharing one client id, so the broker keeps dropping one of them."},
+      {"dst_id": 12, "kind": "chain", "strength": 1.7, "rationale": "Network problems."}
+    ]},
+    "links:5": {"links": [
+      {"dst_id": 6, "kind": "chain", "strength": 0.7, "rationale": "The nightly I/O burst scheduled by #5 is what stalled the container runtime in #6 when the target was an SD card."},
+      {"dst_id": 7, "kind": "same_root_cause", "strength": 0.4, "rationale": "Both happen at night."}
+    ]},
+    "links:6": {"links": [
+      {"dst_id": 9, "kind": "chain", "strength": 0.85, "rationale": "The simultaneous unhealthy containers of #6 are the case honest healthchecks (#9) must handle: a transient shared-resource stall, not many broken services."},
+      {"dst_id": 7, "kind": "chain", "strength": 0.7, "rationale": "When a host freezes during heavy I/O, #7 says to rule out undervoltage before blaming the workload."}
+    ]},
+    "links:8": {"links": [
+      {"dst_id": 9, "kind": "chain", "strength": 0.95, "rationale": "#8 is the failure (green check, dead worker) and #9 the pattern that prevents it."},
+      {"dst_id": 9, "kind": "chain", "strength": 0.8, "rationale": "Same link, proposed twice."}
+    ]},
+    "links:11": {"links": [
+      {"dst_id": 12, "kind": "same_pattern", "strength": 0.65, "rationale": "In both cases the DNS layer explains a failure that looks like a general network problem; the query log is the first thing to read."}
+    ]},
+    "route:1,2,10": {
+      "title": "A config change that 'does nothing'",
+      "problem": "A configuration file was edited but the running service ignores it.",
+      "steps": [
+        "Find when the setting is read: at container creation (#2), at first use and cached (#10), or at every request.",
+        "Inspect the effective value, not the file: docker inspect for container settings (#2).",
+        "Recreate the container or restart the workers accordingly; a plain restart is not always enough (#2, #10).",
+        "For log limits, verify afterwards that disk usage stops growing (#1)."
+      ],
+      "rationale": "#1, #2 and #10 are three instances of the same trap: configuration snapshotted earlier than the edit."
+    },
+    "route:6,8,9": {
+      "title": "Healthchecks that tell the truth",
+      "problem": "Monitoring is green while work is not done, or red for reasons unrelated to the service.",
+      "steps": [
+        "Make the healthcheck test the work, not the process: heartbeat after a completed cycle (#9).",
+        "Treat a dead worker thread as permanent failure (#8).",
+        "When many services fail at the same minute, look for one shared resource first (#6).",
+        "Do not flip status on transient outages such as a broker restart (#9)."
+      ],
+      "rationale": "#8 gives the false negative, #6 the false positive, #9 the pattern that addresses both."
+    }
+  }
+}

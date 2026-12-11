@@ -1,0 +1,34 @@
+subjects: [14, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+#14 (model-a): 3 proposed -> 1 kept
+    rejected [self_link] {'dst_id': 14, 'kind': 'same_pattern', 'strength': 0.9, 'rationale': 'Self reference.'}
+    rejected [unknown_kind] {'dst_id': 1, 'kind': 'related', 'strength': 0.7, 'rationale': 'Both are Docker issues.'}
+    -> #13 contradicts 0.95
+#1 (model-a): 4 proposed -> 2 kept
+    rejected [not_a_candidate] {'dst_id': 9, 'kind': 'chain', 'strength': 0.7, 'rationale': 'A heartbeat would have detected the ou
+    rejected [dst_not_int] {'dst_id': '2', 'kind': 'same_pattern', 'strength': 0.6, 'rationale': 'Both involve log configuratio
+    -> #2 chain 0.9
+    -> #3 same_root_cause 0.8
+#2 (model-a): 1 proposed -> 1 kept
+    -> #10 same_pattern 0.85
+#3 (model-a): 2 proposed -> 1 kept
+    rejected [bad_strength] {'dst_id': 12, 'kind': 'chain', 'strength': 1.7, 'rationale': 'Network problems.'}
+    -> #4 same_root_cause 0.95
+#4 (model-a): 0 proposed -> 0 kept
+#5 (model-a): 2 proposed -> 1 kept
+    rejected [too_weak] {'dst_id': 7, 'kind': 'same_root_cause', 'strength': 0.4, 'rationale': 'Both happen at night.'}
+    -> #6 chain 0.7
+#6 (model-a): 2 proposed -> 2 kept
+    -> #9 chain 0.85
+    -> #7 chain 0.7
+#7: no new candidate (1 already linked), skipped
+#8 (model-a): 2 proposed -> 1 kept
+    rejected [duplicate_in_answer] {'src_id': 8, 'dst_id': 9, 'kind': 'chain', 'strength': 0.8, 'rationale': 'Same link, proposed twice
+    -> #9 chain 0.95
+#9 (model-a): 0 proposed -> 0 kept
+#10 (model-a): 0 proposed -> 0 kept
+#11 (model-a): 1 proposed -> 1 kept
+    -> #12 same_pattern 0.65
+route (model-a) on [1, 2, 10]: "A config change that 'does nothing'", 4 steps, status draft
+route (model-a) on [6, 8, 9]: "Healthchecks that tell the truth", 4 steps, status draft
+purge: 0 link(s)
+summary: proposed 17, kept 10, rejected 7 {'bad_strength': 1, 'dst_not_int': 1, 'duplicate_in_answer': 1, 'not_a_candidate': 1, 'self_link': 1, 'too_weak': 1, 'unknown_kind': 1}, routes 2 (rejected 0)

@@ -1,0 +1,10 @@
+R1 [validated] A config change that 'does nothing'  articles=[1, 2, 10]
+   1. Find when the setting is read: at container creation (#2), at first use and cached (#10), or at every request.
+   2. Inspect the effective value, not the file: docker inspect for container settings (#2).
+   3. Recreate the container or restart the workers accordingly; a plain restart is not always enough (#2, #10).
+   4. For log limits, verify afterwards that disk usage stops growing (#1).
+R2 [draft] Healthchecks that tell the truth  articles=[6, 8, 9]
+   1. Make the healthcheck test the work, not the process: heartbeat after a completed cycle (#9).
+   2. Treat a dead worker thread as permanent failure (#8).
+   3. When many services fail at the same minute, look for one shared resource first (#6).
+   4. Do not flip status on transient outages such as a broker restart (#9).

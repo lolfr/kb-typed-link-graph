@@ -1,0 +1,264 @@
+{
+  "articles": [
+    {
+      "id": 1,
+      "title": "Database container refuses to start: disk full",
+      "tags": [
+        "docker",
+        "disk",
+        "postgres",
+        "logs"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Docker log rotation only applies to containers created after the change",
+      "tags": [
+        "docker",
+        "logs",
+        "daemon.json",
+        "rotation"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "MQTT client stuck in a reconnect loop flooding the logs",
+      "tags": [
+        "mqtt",
+        "paho",
+        "logs",
+        "reconnect"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Two services sharing one MQTT client id disconnect each other",
+      "tags": [
+        "mqtt",
+        "client-id",
+        "broker"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Nightly backup to an external disk with rsync and btrfs snapshots",
+      "tags": [
+        "backup",
+        "rsync",
+        "btrfs",
+        "cron"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Backup job froze the container runtime on an SD-card host",
+      "tags": [
+        "backup",
+        "sd-card",
+        "io",
+        "docker",
+        "healthcheck",
+        "freeze"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Random freezes on a single-board computer traced to undervoltage",
+      "tags": [
+        "power",
+        "undervoltage",
+        "sbc",
+        "hardware",
+        "freeze"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Healthcheck stayed green while the worker thread was dead",
+      "tags": [
+        "healthcheck",
+        "threads",
+        "monitoring"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Honest healthchecks: heartbeat written only after a successful cycle",
+      "tags": [
+        "healthcheck",
+        "heartbeat",
+        "monitoring",
+        "pattern"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Gunicorn serves stale Jinja templates after editing files in the container",
+      "tags": [
+        "flask",
+        "gunicorn",
+        "jinja",
+        "cache"
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Upstream DNS resolver outage: switch to a local recursive resolver",
+      "tags": [
+        "dns",
+        "resolver",
+        "unbound",
+        "pihole"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "DNS filter blocks a streaming app on the TV",
+      "tags": [
+        "dns",
+        "pihole",
+        "streaming",
+        "tv"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Set restart: always on every container",
+      "tags": [
+        "docker",
+        "compose",
+        "restart-policy"
+      ]
+    },
+    {
+      "id": 14,
+      "title": "restart: always resurrects containers you stopped on purpose",
+      "tags": [
+        "docker",
+        "compose",
+        "restart-policy",
+        "reboot"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "src_id": 14,
+      "dst_id": 13,
+      "kind": "contradicts",
+      "strength": 0.95,
+      "rationale": "The two articles give incompatible restart-policy advice; #14 is the newer, evidence-backed one.",
+      "model_label": "model-b"
+    },
+    {
+      "src_id": 1,
+      "dst_id": 3,
+      "kind": "same_root_cause",
+      "strength": 0.8,
+      "rationale": "The reconnect loop of #3 is exactly the kind of unbounded log producer that filled the disk in #1.",
+      "model_label": "model-a"
+    },
+    {
+      "src_id": 2,
+      "dst_id": 10,
+      "kind": "same_pattern",
+      "strength": 0.8,
+      "rationale": "Same fix: recreate or restart so a configuration read once is read again.",
+      "model_label": "model-b"
+    },
+    {
+      "src_id": 3,
+      "dst_id": 4,
+      "kind": "same_root_cause",
+      "strength": 0.95,
+      "rationale": "Both are two live MQTT connections sharing one client id, so the broker keeps dropping one of them.",
+      "model_label": "model-a"
+    },
+    {
+      "src_id": 5,
+      "dst_id": 6,
+      "kind": "chain",
+      "strength": 0.7,
+      "rationale": "The nightly I/O burst scheduled by #5 is what stalled the container runtime in #6 when the target was an SD card.",
+      "model_label": "model-a"
+    },
+    {
+      "src_id": 6,
+      "dst_id": 7,
+      "kind": "chain",
+      "strength": 0.7,
+      "rationale": "When a host freezes during heavy I/O, #7 says to rule out undervoltage before blaming the workload.",
+      "model_label": "model-a"
+    },
+    {
+      "src_id": 8,
+      "dst_id": 9,
+      "kind": "chain",
+      "strength": 0.9,
+      "rationale": "#9 is the direct remedy for the failure described in #8.",
+      "model_label": "model-b"
+    },
+    {
+      "src_id": 11,
+      "dst_id": 12,
+      "kind": "same_pattern",
+      "strength": 0.65,
+      "rationale": "In both cases the DNS layer explains a failure that looks like a general network problem; the query log is the first thing to read.",
+      "model_label": "model-a"
+    },
+    {
+      "src_id": 5,
+      "dst_id": 9,
+      "kind": "same_pattern",
+      "strength": 0.75,
+      "rationale": "Both judge success by the outcome (rsync exit code, completed cycle) rather than by the process having run.",
+      "model_label": "model-b"
+    },
+    {
+      "src_id": 1,
+      "dst_id": 2,
+      "kind": "same_root_cause",
+      "strength": 0.9,
+      "rationale": "Both incidents come from json-file logs without an effective size limit; it is a shared cause rather than a sequence.",
+      "model_label": "model-b"
+    }
+  ],
+  "routes": [
+    {
+      "id": 1,
+      "title": "A config change that 'does nothing'",
+      "problem": "A configuration file was edited but the running service ignores it.",
+      "steps": [
+        "Find when the setting is read: at container creation (#2), at first use and cached (#10), or at every request.",
+        "Inspect the effective value, not the file: docker inspect for container settings (#2).",
+        "Recreate the container or restart the workers accordingly; a plain restart is not always enough (#2, #10).",
+        "For log limits, verify afterwards that disk usage stops growing (#1)."
+      ],
+      "article_ids": [
+        1,
+        2,
+        10
+      ],
+      "status": "validated",
+      "model_label": "model-a"
+    },
+    {
+      "id": 2,
+      "title": "Healthchecks that tell the truth",
+      "problem": "Monitoring is green while work is not done, or red for reasons unrelated to the service.",
+      "steps": [
+        "Make the healthcheck test the work, not the process: heartbeat after a completed cycle (#9).",
+        "Treat a dead worker thread as permanent failure (#8).",
+        "When many services fail at the same minute, look for one shared resource first (#6).",
+        "Do not flip status on transient outages such as a broker restart (#9)."
+      ],
+      "article_ids": [
+        6,
+        8,
+        9
+      ],
+      "status": "draft",
+      "model_label": "model-a"
+    }
+  ]
+}

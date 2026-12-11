@@ -1,0 +1,16 @@
+{
+  "label": "model-b",
+  "_comment": "Second night, 32 days later, with a different (stricter) model label: new links for the rotated subjects, then re-evaluation of the strongest links written by model-a. Hand-written answers, replayed offline.",
+  "default": {"links": []},
+  "answers": {
+    "links:5": {"links": [
+      {"dst_id": 9, "kind": "same_pattern", "strength": 0.75, "rationale": "Both judge success by the outcome (rsync exit code, completed cycle) rather than by the process having run."}
+    ]},
+    "reeval:14-13": {"verdict": "confirm", "kind": "contradicts", "strength": 0.95, "rationale": "The two articles give incompatible restart-policy advice; #14 is the newer, evidence-backed one."},
+    "reeval:3-4": {"verdict": "maybe", "kind": "same_root_cause", "strength": 0.9, "rationale": "Not sure."},
+    "reeval:8-9": {"verdict": "confirm", "kind": "chain", "strength": 0.9, "rationale": "#9 is the direct remedy for the failure described in #8."},
+    "reeval:1-2": {"verdict": "correct", "kind": "same_root_cause", "strength": 0.9, "rationale": "Both incidents come from json-file logs without an effective size limit; it is a shared cause rather than a sequence."},
+    "reeval:2-10": {"verdict": "confirm", "kind": "same_pattern", "strength": 0.8, "rationale": "Same fix: recreate or restart so a configuration read once is read again."},
+    "reeval:6-9": {"verdict": "delete", "kind": "chain", "strength": 0.3, "rationale": "#6 is about I/O contention on one host; #9 is a generic pattern. The relation is thematic only."}
+  }
+}

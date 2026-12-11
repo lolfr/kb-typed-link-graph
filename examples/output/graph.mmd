@@ -1,0 +1,25 @@
+graph LR
+  A1["(1) Database container refuses to start: disk full"]
+  A2["(2) Docker log rotation only applies to containers created after the change"]
+  A3["(3) MQTT client stuck in a reconnect loop flooding the logs"]
+  A4["(4) Two services sharing one MQTT client id disconnect each other"]
+  A5["(5) Nightly backup to an external disk with rsync and btrfs snapshots"]
+  A6["(6) Backup job froze the container runtime on an SD-card host"]
+  A7["(7) Random freezes on a single-board computer traced to undervoltage"]
+  A8["(8) Healthcheck stayed green while the worker thread was dead"]
+  A9["(9) Honest healthchecks: heartbeat written only after a successful cycle"]
+  A10["(10) Gunicorn serves stale Jinja templates after editing files in the container"]
+  A11["(11) Upstream DNS resolver outage: switch to a local recursive resolver"]
+  A12["(12) DNS filter blocks a streaming app on the TV"]
+  A13["(13) Set restart: always on every container"]
+  A14["(14) restart: always resurrects containers you stopped on purpose"]
+  A14 x--x|contradicts 0.95| A13
+  A1 -->|same_root_cause 0.80| A3
+  A2 -.->|same_pattern 0.80| A10
+  A3 -->|same_root_cause 0.95| A4
+  A5 -->|chain 0.70| A6
+  A6 -->|chain 0.70| A7
+  A8 -->|chain 0.90| A9
+  A11 -.->|same_pattern 0.65| A12
+  A5 -.->|same_pattern 0.75| A9
+  A1 -->|same_root_cause 0.90| A2
